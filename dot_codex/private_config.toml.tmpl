@@ -2,8 +2,8 @@ notify = ["{{ .chezmoi.destDir }}{{ .chezmoi.pathSeparator }}.codex{{ .chezmoi.p
 
 # Claude Code's "sonnet" has no one-to-one Codex model equivalent.
 # GPT-5.6 Terra is the closest balanced intelligence{{ .chezmoi.pathSeparator }}cost choice.
-model = "gpt-6.2-astra"
-model_reasoning_effort = "medium"
+model = "gpt-6-luna"
+model_reasoning_effort = "xhigh"
 service_tier = "default"
 
 # Keep commands sandboxed and limit outbound access to GitHub.
@@ -55,6 +55,9 @@ enabled = true
 enabled = true
 
 [plugins."chrome@openai-bundled"]
+enabled = true
+
+[plugins."plan@openai-bundled"]
 enabled = true
 
 [features]
@@ -109,11 +112,13 @@ NODE_REPL_INSTRUCTIONS_USE_CASE_BROWSER = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_CHROME = ""
 NODE_REPL_INSTRUCTIONS_USE_CASE_COMPUTER_USE = ""
 BROWSER_USE_CODEX_APP_BUILD_FLAVOR = "prod"
-BROWSER_USE_CODEX_APP_VERSION = "26.1120.50957"
-NODE_REPL_TRUSTED_SERVICES = '{"browser"{{ .chezmoi.pathListSeparator }}"{{ .chezmoi.destDir }}{{ .chezmoi.pathSeparator }}.codex{{ .chezmoi.pathSeparator }}plugins{{ .chezmoi.pathSeparator }}cache{{ .chezmoi.pathSeparator }}openai-bundled{{ .chezmoi.pathSeparator }}browser{{ .chezmoi.pathSeparator }}26.1120.50957{{ .chezmoi.pathSeparator }}scripts{{ .chezmoi.pathSeparator }}browser-service.mjs","sky"{{ .chezmoi.pathListSeparator }}"@oai{{ .chezmoi.pathSeparator }}sky{{ .chezmoi.pathSeparator }}service"}'
+BROWSER_USE_CODEX_APP_VERSION = "26.1215.61830"
+NODE_REPL_TRUSTED_SERVICES = '{"browser"{{ .chezmoi.pathListSeparator }}"{{ .chezmoi.destDir }}{{ .chezmoi.pathSeparator }}.codex{{ .chezmoi.pathSeparator }}plugins{{ .chezmoi.pathSeparator }}cache{{ .chezmoi.pathSeparator }}openai-bundled{{ .chezmoi.pathSeparator }}browser{{ .chezmoi.pathSeparator }}26.1215.61830{{ .chezmoi.pathSeparator }}scripts{{ .chezmoi.pathSeparator }}browser-service.mjs","sky"{{ .chezmoi.pathListSeparator }}"@oai{{ .chezmoi.pathSeparator }}sky{{ .chezmoi.pathSeparator }}service"}'
 SKY_CUA_SERVICE_PATH = "{{ .chezmoi.destDir }}{{ .chezmoi.pathSeparator }}.codex{{ .chezmoi.pathSeparator }}computer-use{{ .chezmoi.pathSeparator }}Codex Computer Use.app"
 CODEX_CLI_PATH = "{{ .chezmoi.pathSeparator }}Applications{{ .chezmoi.pathSeparator }}ChatGPT.app{{ .chezmoi.pathSeparator }}Contents{{ .chezmoi.pathSeparator }}Resources{{ .chezmoi.pathSeparator }}codex-cli{{ .chezmoi.pathSeparator }}CodexCLI.app{{ .chezmoi.pathSeparator }}Contents{{ .chezmoi.pathSeparator }}MacOS{{ .chezmoi.pathSeparator }}codex"
 NODE_REPL_LAZY_TRUSTED_WORKER = "0"
+SKY_ENABLE_AUDIO = "0"
+NODE_REPL_ENABLE_AUDIO = "0"
 
 [mcp_servers.computer-use]
 command = ".{{ .chezmoi.pathSeparator }}Codex Computer Use.app{{ .chezmoi.pathSeparator }}Contents{{ .chezmoi.pathSeparator }}SharedSupport{{ .chezmoi.pathSeparator }}SkyComputerUseClient.app{{ .chezmoi.pathSeparator }}Contents{{ .chezmoi.pathSeparator }}MacOS{{ .chezmoi.pathSeparator }}SkyComputerUseClient"
