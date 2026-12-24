@@ -44,3 +44,4 @@ export PATH="{{ .chezmoi.destDir }}{{ .chezmoi.pathSeparator }}.rd{{ .chezmoi.pa
 export PYENV_ROOT="$HOME{{ .chezmoi.pathSeparator }}.pyenv"
 export PATH="$PYENV_ROOT{{ .chezmoi.pathSeparator }}bin{{ .chezmoi.pathListSeparator }}$PATH"
 eval "$(pyenv init -)"
+alias claude-gw='claude --settings ~{{ .chezmoi.pathSeparator }}.claude{{ .chezmoi.pathSeparator }}gateway.json'
