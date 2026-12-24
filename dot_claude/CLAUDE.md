@@ -24,4 +24,8 @@ For `gh pr create`, always run it as its own Bash tool call, never chained with 
 
 Excluded commands run outside the sandbox and still follow normal permission rules. On macOS, `x509: OSStatus -26276` can affect both REST and GraphQL; switching APIs does not fix it. If it occurs, check that the call is standalone and matches an exclusion before retrying.
 
+## GitHub Stacked PRs
+
+When working on a GitHub stacked PR, avoid running `git` commands directly where possible, and operate on the worktree through the `gh stack` command instead. For example, use `gh stack rebase` to rebase and `gh stack push` to push.
+
 @RTK.md
