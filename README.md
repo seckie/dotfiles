@@ -32,10 +32,12 @@ chezmoi apply
 
 ## What's Included
 
-- **zsh** - mise, Volta, Google Cloud SDK, Terraform completion, Rust
-- **Vim** - dein.vim, molokai theme, 2-space indent
-- **Neovim** - pckr.nvim, kanagawa theme, 4-space indent
-- **Git** - shell completion, global gitignore
+- **zsh** - mise, pyenv, Volta, Google Cloud SDK, Terraform completion, Rust, git prompt/completion
+- **Vim** - 2-space indent (gvim: molokai theme)
+- **Neovim** - pckr.nvim, kanagawa theme, 4-space indent, pyright LSP, im-select
+- **Git** - global gitignore
+- **Ghostty** - terminal config
+- **Claude Code / Codex** - user-level settings, rules, skills
 
 ## Usage
 
