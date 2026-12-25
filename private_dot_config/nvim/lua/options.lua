@@ -12,14 +12,19 @@ opt.autochdir = true      -- ファイルのディレクトリに自動で移動
 
 -- macOS: normal mode に戻ったら ASCII 入力ソースを選択する
 if vim.fn.has('mac') == 1 then
+    -- im-select (brew install im-select) を非同期で呼び出し、UI をブロックしない
+    local ascii_source = 'com.apple.keylayout.ABC'
     local function disable_ime()
-        local output = vim.fn.system({
-            'swift', '-e',
-            'import Carbon; TISSelectInputSource(TISCopyCurrentASCIICapableKeyboardInputSource().takeRetainedValue())',
-        })
-        if vim.v.shell_error ~= 0 then
-            vim.notify('Failed to select ASCII input source: ' .. output, vim.log.levels.ERROR)
+        if vim.fn.executable('im-select') == 0 then
+            return
         end
+        vim.system({ 'im-select', ascii_source }, { text = true }, function(res)
+            if res.code ~= 0 then
+                vim.schedule(function()
+                    vim.notify('Failed to select ASCII input source: ' .. (res.stderr or ''), vim.log.levels.ERROR)
+                end)
+            end
+        end)
     end
 
     vim.api.nvim_create_autocmd('InsertLeave', {
